@@ -1,0 +1,6 @@
+spyrrow==0.10.0
+shapely>=2.0
+numpy
+pandas
+matplotlib
+python-docx
