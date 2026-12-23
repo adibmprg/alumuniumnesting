@@ -1,6 +1,6 @@
 # Lean nesting of laser-cut aluminium furniture
 
-Companion repository of *"Obvious and buffer waste in sheet nesting: a lean manufacturing analysis of laser-cut aluminium furniture"* (S. Asmal, A. Mapparaga, F. N. Jannah; Hasanuddin University). Nesting only: no energy, cutting-time or strength data.
+Companion repository of *"A lean manufacturing workflow for reducing material waste in the nesting of laser-cut aluminium furniture"* (S. Asmal, A. Mapparaga, F. N. Jannah; Hasanuddin University). Nesting only: no energy, cutting-time or strength data.
 
 ## Data source
 Part geometry is taken from published cutting files, not drawn for this study: Slim Chair v3.0.0 (J. Pacheco), Hot Desk v1.1.1 (D. Steiner) and Fin Bookshelf v3.1.1, Opendesk, **CC BY 4.0**, obtained from https://github.com/airfoof/Opendesk. Original DXF files and licence notes: `data/opendesk/`. Changes made: through-cut contours extracted, pockets and blind holes ignored, contours simplified by at most 0.1 mm. The designs are meant for 12 and 18 mm boards.
