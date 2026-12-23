@@ -1,42 +1,33 @@
-# Lean nesting of aluminium sheet — simulation on public benchmark instances
+# Lean nesting of aluminium household products
 
-Companion repository of the manuscript *"Lean material-waste reduction in aluminium sheet laser cutting: kerf-aware nesting, remnant reuse and scrap valuation on public benchmark instances"* (Asmal\*, Mapparaga, Jannah; Hasanuddin University). The study is **nesting only**: no energy or cutting-time measurement or model.
+Companion repository of *"Lean material-waste reduction in aluminium sheet laser cutting: shape-aware nesting of household products common in Indonesia"* (S. Asmal, A. Mapparaga, F. N. Jannah; Hasanuddin University). Nesting only: no energy, cutting-time or strength data.
 
-## What it does
-Six public irregular-packing instances (ESICUP `gardeyn1/3/4/5/6/7`, CC0-1.0) are scaled to aluminium sheet widths (1250 / 1500 / 1524 mm, 2 mm thick, 2.70 g/cm³) and nested with
-1. **BB-manual** – bounding-box first-fit planner (best of 4 variants), proxy for manual practice;
-2. **sparrow 2 s** and 3. **sparrow 15 s** – open-source heuristic via `spyrrow` 0.10.0;
+## Data
+- `data/household_products.json` – six orders (P1 fence/pagar, P2 table/meja, P3 chair/kursi, P4 house number/nomor rumah, P5 wall shelf/rak dinding, P6 mixed), drawn by the authors in `src/products.py`. They are typical in form but are not drawings from a shop.
+- `data/gardeyn*.json` – public instances (ESICUP/datasets, CC0-1.0), used as a check.
 
-at spacings 0.2 / 1 / 2 / 3 / 5 mm, 90° or free rotation, 2 seeds (162 runs, all validated for containment, overlap and minimum separation). Material accounting, scrap valuation, remnant rule, emissions (IAI factors), common-line upper bound, travel proxy, one-at-a-time sensitivity and a 5000-draw Monte Carlo follow.
+## Method
+1220 × 2440 mm sheets, 2 mm, 5 mm edge margin; no part crosses a sheet. Bounding-box packer (rectpack, best of 84 variants) against the sparrow heuristic (spyrrow 0.10.0; 2 s and 10 s per solve). 132 layouts, all validated.
 
-## Headline results (spacing 1 mm, 90°)
-| | BB-manual | Sparrow 2 s | Sparrow 15 s |
+## Main results (1 mm spacing)
+| | Bounding box | Sparrow 2 s | Sparrow 10 s |
 |---|---|---|---|
-| Mean strip utilisation | 54.0 % | 76.5 % | 79.4 % |
-| Value-added ratio (part/purchased mass) | 39.3 % | – | 57.2 % |
+| Mean utilisation | 59.2 % | 72.6 % | 74.7 % |
+| Mean net material cost saving | – | 9.3 % | 10.1 % |
 
-Skeleton scrap −62 … −80 %; net material cost −6.1 … −34.4 % (mean 19.0 %; Monte Carlo P5–P95 12.9–25.0 %). Details: `results/summary.json`, `results/T*.csv`, manuscript.
+Scrap mass −22 to −58 %. A whole sheet is saved only in P3 and P6; in the other orders the gain is a longer remnant and is zero if remnants are sold as scrap.
 
-## Layout
-```
-src/          core.py (geometry, solvers, metrics)  run_experiments.py  analysis.py  figs.py  build_manuscript.py
-data/         instance JSON files (ESICUP/datasets, CC0-1.0, jagua-rs format)
-results/      runs.csv, runs_enriched.csv, placements.json, T1–T5 tables, summary.json, mc_saving.npy
-figs/         F01–F12 (300 dpi PNG)
-manuscript/   manuscript (.docx, .pdf) and cover letter; reformat to the target journal template before submission
-docs/         JOURNAL_SHORTLIST.md, ASSUMPTIONS.md
-```
-
-## Reproduce
+## Reproduce (from the repository root)
 ```bash
 pip install -r requirements.txt
-python src/run_experiments.py   # resumable, ~1–2 h on 2 cores
-python src/analysis.py && python src/figs.py && python src/build_manuscript.py
+python src/products.py                                   # part outlines
+python src/run_products.py 0 & python src/run_products.py 1; wait   # about 30 min, resumable
+python src/analysis_products.py
+mkdir -p figs manuscript && python src/figs_products.py && python src/build_v2.py
 ```
-Run from the repository root. `build_manuscript.py` reads only `results/` and `figs/`; the manuscript numbers are therefore generated, not typed.
+`src/bench_bb.py` and `src/benchmark/` hold the public-instance check (`results/runs.csv`, `results/T*.csv`). Solver results depend on processor speed because the budget is wall-clock time.
 
-## Declared assumptions (see `docs/ASSUMPTIONS.md`)
-Instance units are not stated by the source and are treated as mm after scaling; prices, scrap-resale ratio, remnant credit and minimum spacing are assumptions explored by sensitivity analysis; the strip→sheet conversion lets parts cross sheet boundaries (cut-to-length cost check reported); the common-line value is an upper bound; the baseline is a bounding-box planner, not an observed operator. Public geometry is not job-shop data.
+## Assumptions
+Sheet price 4.5 USD/kg, scrap resale ratio 0.60, remnant credit 0.85, minimum remnant 250 mm; ranges in `src/analysis_products.py`. See `docs/ASSUMPTIONS.md`.
 
-## Licence and credits
-Code: MIT. Instances: ESICUP/datasets, CC0-1.0. Solver: sparrow (Gardeyn, Vanden Berghe, Wauters, arXiv:2509.13329), `spyrrow` MIT.
+Code: MIT. Digit outlines derive from DejaVu Sans Bold.
