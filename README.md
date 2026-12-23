@@ -1,33 +1,31 @@
-# Lean nesting of aluminium household products
+# Lean nesting of laser-cut aluminium furniture
 
-Companion repository of *"Lean material-waste reduction in aluminium sheet laser cutting: shape-aware nesting of household products common in Indonesia"* (S. Asmal, A. Mapparaga, F. N. Jannah; Hasanuddin University). Nesting only: no energy, cutting-time or strength data.
+Companion repository of *"Obvious and buffer waste in sheet nesting: a lean manufacturing analysis of laser-cut aluminium furniture"* (S. Asmal, A. Mapparaga, F. N. Jannah; Hasanuddin University). Nesting only: no energy, cutting-time or strength data.
 
-## Data
-- `data/household_products.json` – six orders (P1 fence/pagar, P2 table/meja, P3 chair/kursi, P4 house number/nomor rumah, P5 wall shelf/rak dinding, P6 mixed), drawn by the authors in `src/products.py`. They are typical in form but are not drawings from a shop.
-- `data/gardeyn*.json` – public instances (ESICUP/datasets, CC0-1.0), used as a check.
+## Data source
+Part geometry is taken from published cutting files, not drawn for this study: Slim Chair v3.0.0 (J. Pacheco), Hot Desk v1.1.1 (D. Steiner) and Fin Bookshelf v3.1.1, Opendesk, **CC BY 4.0**, obtained from https://github.com/airfoof/Opendesk. Original DXF files and licence notes: `data/opendesk/`. Changes made: through-cut contours extracted, pockets and blind holes ignored, contours simplified by at most 0.1 mm. The designs are meant for 12 and 18 mm boards.
+
+- `data/opendesk_parts.json`, `data/opendesk_layouts.json`: extracted parts and the published layouts
+- `data/orders.json`: orders C (chair), T (table), S (bookshelf), M (mixed); the digit is the batch size, 0 = as published
 
 ## Method
-1220 × 2440 mm sheets, 2 mm, 5 mm edge margin; no part crosses a sheet. Bounding-box packer (rectpack, best of 84 variants) against the sparrow heuristic (spyrrow 0.10.0; 2 s and 10 s per solve). 132 layouts, all validated.
+1220 x 2440 mm sheets, 2 mm, 5 mm edge margin. Rectangle-based packing (rectpack, best of 84 variants, minimum-area rectangles), published layouts, and the sparrow heuristic (spyrrow 0.10.0, 2 s or 10 s per solve). 132 computed layouts, all verified.
 
-## Main results (1 mm spacing)
-| | Bounding box | Sparrow 2 s | Sparrow 10 s |
-|---|---|---|---|
-| Mean utilisation | 59.2 % | 72.6 % | 74.7 % |
-| Mean net material cost saving | – | 9.3 % | 10.1 % |
-
-Scrap mass −22 to −58 %. A whole sheet is saved only in P3 and P6; in the other orders the gain is a longer remnant and is zero if remnants are sold as scrap.
+## Main results (1 mm spacing, sparrow 10 s against rectangle-based)
+| Product | Net material cost | Scrap |
+|---|---|---|
+| Chair | -22 to -33 % | -63 to -71 % |
+| Table | -29 to -30 % | -75 to -80 % |
+| Bookshelf | -2.4 to +0.3 % | -18 to +14 % |
+| Mixed batch | -9 to -12 % | -56 to -61 % |
 
 ## Reproduce (from the repository root)
 ```bash
 pip install -r requirements.txt
-python src/products.py                                   # part outlines
-python src/run_products.py 0 & python src/run_products.py 1; wait   # about 30 min, resumable
-python src/analysis_products.py
-mkdir -p figs manuscript && python src/figs_products.py && python src/build_v2.py
+python src/extract_opendesk.py                                  # DXF -> parts
+python src/run_orders.py 0 & python src/run_orders.py 1; wait   # about 45 min, resumable
+python src/analysis_orders.py && python src/figs_orders.py && python src/build_v3.py
 ```
-`src/bench_bb.py` and `src/benchmark/` hold the public-instance check (`results/runs.csv`, `results/T*.csv`). Solver results depend on processor speed because the budget is wall-clock time.
+Solver results depend on processor speed because the budget is wall-clock time.
 
-## Assumptions
-Sheet price 4.5 USD/kg, scrap resale ratio 0.60, remnant credit 0.85, minimum remnant 250 mm; ranges in `src/analysis_products.py`. See `docs/ASSUMPTIONS.md`.
-
-Code: MIT. Digit outlines derive from DejaVu Sans Bold.
+Code: MIT. Part geometry: CC BY 4.0 (see above). Earlier versions of the study are in the git history.
