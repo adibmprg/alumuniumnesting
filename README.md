@@ -23,7 +23,7 @@ src/          core.py (geometry, solvers, metrics)  run_experiments.py  analysis
 data/         instance JSON files (ESICUP/datasets, CC0-1.0, jagua-rs format)
 results/      runs.csv, runs_enriched.csv, placements.json, T1–T5 tables, summary.json, mc_saving.npy
 figs/         F01–F12 (300 dpi PNG)
-manuscript/   generic-format manuscript (.docx, .pdf); reformat once the target journal is chosen
+manuscript/   manuscript (.docx, .pdf) and cover letter; reformat to the target journal template before submission
 docs/         JOURNAL_SHORTLIST.md, ASSUMPTIONS.md
 ```
 

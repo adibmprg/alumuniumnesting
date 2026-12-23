@@ -90,15 +90,16 @@ f1 = lambda v: f'{v:.1f}'
 P('Lean material-waste reduction in aluminium sheet laser cutting: kerf-aware nesting, remnant reuse and scrap valuation on public benchmark instances', bold=True, align='c', size=15, after=10)
 P('Sapta Asmal a,*, Adib Mapparaga a, Fathinah Nur Jannah b', align='c', size=11.5, after=2)
 P('a Department of Industrial Engineering, Faculty of Engineering, Hasanuddin University, Gowa, Indonesia', align='c', size=9.5, after=0)
-P('b Department of Informatics Engineering, Faculty of Engineering, Hasanuddin University, Gowa, Indonesia  [affiliation to be confirmed]', align='c', size=9.5, after=2)
-P('* Corresponding author: saptaasmal@unhas.ac.id.  Other e-mail: adibmapparaga@gmail.com; nurjannahfathinah@gmail.com', align='c', size=9.5, after=10)
+P('b Department of Informatics Engineering, Faculty of Engineering, Hasanuddin University, Gowa, Indonesia', align='c', size=9.5, after=2)
+P('* Corresponding author: saptaasmal@unhas.ac.id.  E-mail: adibmapparaga@gmail.com; nurjannahfathinah@gmail.com', align='c', size=9.5, after=10)
 P('Abstract', bold=True, after=2)
-abs_txt = (f"Sheet-metal job shops buy aluminium by mass, so every kilogram that leaves the machine as skeleton scrap is paid at the sheet price and recovered only at a lower scrap price. "
- f"This study applies a lean manufacturing frame (Define-Measure-Analyse-Improve-Control, with five of the eight wastes mapped to nesting decisions) to the nesting of aluminium parts and quantifies what layout choices change. "
- f"Six public irregular-packing instances (50-161 parts, 1.1-6.7 m2 of parts, CC0 data) were scaled to standard aluminium sheet widths (1250-1524 mm, 2 mm thick) and nested with three layout generators: a manual-like bounding-box planner and the open-source sparrow heuristic with 2 s and 15 s budgets, at five minimum spacings (0.2-5 mm) and with 90-degree or free rotation, in 162 validated runs. "
- f"Mean strip utilisation rose from {f1(u_bb)}% (bounding box) to {f1(u_s15)}% (sparrow, 15 s). Skeleton scrap fell by {f1(-sv15.d_waste_pct.max())}-{f1(-sv15.d_waste_pct.min())}% per instance, the material value-added ratio rose from {f1(va_bb)}% to {f1(va_s15)}%, and net material cost fell by {f1(-sv15.d_cost_pct.max())}-{f1(-sv15.d_cost_pct.min())}% (mean {S['base_cost_saving_pct']:.1f}%). "
- f"Tightening spacing from 5 mm to 0.2 mm shortened the used length by {f1(-dL_sp.max())}-{f1(-dL_sp.min())}%, and {f1(cl02.min())}-{f1(cl02.max())}% of the cut length lies along edges that could be shared by common-line cutting. Free rotation gave no gain within the same time budget. "
- f"A 5000-draw Monte Carlo over price, scrap-resale and remnant parameters kept the saving positive in every draw (5th-95th percentile {np.percentile(mc,5):.1f}-{np.percentile(mc,95):.1f}%). The study contains no energy measurement and uses generic benchmark geometry; validation on job-shop orders is the next step.")
+abs_txt = (f"Sheet-metal job shops buy aluminium by mass, so skeleton scrap is paid at the sheet price and recovered only at a lower scrap price. "
+ f"This study frames nesting of aluminium parts in lean terms (DMAIC; five of the eight wastes mapped to nesting indicators) and quantifies what layout choices change. "
+ f"Six public irregular-packing instances (50-161 parts, CC0 data) were scaled to aluminium sheet widths (1250-1524 mm, 2 mm) and nested with a bounding-box planner and the open-source sparrow heuristic (2 s and 15 s budgets) at five spacings (0.2-5 mm) and two rotation settings, in 162 validated runs. "
+ f"Mean strip utilisation rose from {f1(u_bb)}% to {f1(u_s15)}%; skeleton scrap fell by {f1(-sv15.d_waste_pct.max())}-{f1(-sv15.d_waste_pct.min())}%; net material cost fell by {f1(-sv15.d_cost_pct.max())}-{f1(-sv15.d_cost_pct.min())}% (mean {S['base_cost_saving_pct']:.1f}%). "
+ f"Reducing spacing from 5 to 0.2 mm shortened the used length by {f1(-dL_sp.max())}-{f1(-dL_sp.min())}%, up to {f1(cl02.max())}% of cut length is shareable by common-line cutting, and free rotation gave no gain at equal time. "
+ f"The saving stayed positive in all 5000 Monte Carlo draws (5th-95th percentile {np.percentile(mc,5):.1f}-{np.percentile(mc,95):.1f}%). No energy or machine-time data were used; validation on job-shop orders is the next step.")
+print('ABSTRACT WORDS', len(abs_txt.split()))
 J(abs_txt)
 P('Keywords: nesting; laser cutting; aluminium sheet; lean manufacturing; material waste; remnant; irregular packing', italic=True, after=8)
 
@@ -214,33 +215,33 @@ J(f'On six benchmark instances scaled to aluminium sheet formats, shape-aware ne
 
 # ------------------------------------------------------------------ declarations
 H1('Declarations')
-J('Author contributions (to be confirmed by the authors): Conceptualization: A.M., S.A. Methodology: A.M. Software: A.M., F.N.J. Formal analysis and visualization: A.M. Writing - original draft: A.M. Writing - review and editing: S.A. Supervision: S.A.')
-J('Funding: none declared [to be confirmed]. Conflict of interest: none declared [to be confirmed].')
+J('Author contributions (CRediT): Sapta Asmal: Conceptualization, Supervision, Writing - review and editing. Adib Mapparaga: Methodology, Software, Formal analysis, Investigation, Visualization, Writing - original draft. Fathinah Nur Jannah: Software, Validation, Writing - review and editing.')
+J('Funding: this research received no external funding. Conflict of interest: the authors declare no competing interests.')
 J('Data and code availability: the code, the instance files (CC0-1.0, ESICUP), all results and figures are in the public repository https://github.com/adibmprg/alumuniumnesting.')
-J('Use of AI tools: the simulation code, figures and a first draft of this text were prepared with the assistance of an AI model (Claude, Anthropic). The authors reviewed the results and the text and take responsibility for the content [statement to be adapted to the target journal\'s policy].')
+J('Use of AI tools: the simulation code, figures and a first draft of this text were prepared with the assistance of an AI model (Claude, Anthropic). The authors reviewed and verified the results and the text and take full responsibility for the content.')
 
 # ------------------------------------------------------------------ references
 H1('References')
 refs = [
  'alcircle (2026). LME aluminium cash offer price rises 3.2% to $3,071/t as opening stocks fall to 209,425t. alcircle.com, 14 December 2026 market report.',
  'Bennell, J.A., Oliveira, J.F. (2009). A tutorial in irregular shape packing problems. Journal of the Operational Research Society 60(sup1), S93-S105. https://doi.org/10.1057/jors.2008.169',
- 'Burke, E.K., Hellier, R.S.R., Kendall, G., Whitwell, G. (2006). A new bottom-left-fill heuristic algorithm for the two-dimensional irregular packing problem. Operations Research 54(3), 587-601.',
+ 'Burke, E.K., Hellier, R.S.R., Kendall, G., Whitwell, G. (2006). A new bottom-left-fill heuristic algorithm for the two-dimensional irregular packing problem. Operations Research 54(3), 587-601. https://doi.org/10.1287/opre.1060.0293',
  'Dewil, R., Vansteenwegen, P., Cattrysse, D. (2016). A review of cutting path algorithms for laser cutters. International Journal of Advanced Manufacturing Technology 87(5-8), 1865-1884.',
- 'Dües, C.M., Tan, K.H., Lim, M. (2013). Green as the new Lean: how to use Lean practices as a catalyst to greening your supply chain. Journal of Cleaner Production 40, 93-100.',
+ 'Dües, C.M., Tan, K.H., Lim, M. (2013). Green as the new Lean: how to use Lean practices as a catalyst to greening your supply chain. Journal of Cleaner Production 40, 93-100. https://doi.org/10.1016/j.jclepro.2011.12.023',
  'ESICUP (n.d.). Datasets for cutting and packing problems. GitHub repository ESICUP/datasets, licence CC0-1.0. https://github.com/ESICUP/datasets',
  'FILCO project (2016). Final report summary: Fibre-delivered Laser Cutting Optimisation. CORDIS, European Commission, project 315405. https://cordis.europa.eu/project/id/315405',
  'Gardeyn, J., Vanden Berghe, G., Wauters, T. (2025). An open-source heuristic to reboot 2D nesting research. arXiv:2509.13329. https://doi.org/10.48550/arXiv.2509.13329',
  'Garza-Reyes, J.A. (2015). Lean and green - a systematic review of the state of the art literature. Journal of Cleaner Production 102, 18-29. https://doi.org/10.1016/j.jclepro.2015.04.064',
- 'Hines, P., Holweg, M., Rich, N. (2004). Learning to evolve: a review of contemporary lean thinking. International Journal of Operations & Production Management 24(10), 994-1011.',
- 'Hopper, E., Turton, B.C.H. (2001). A review of the application of meta-heuristic algorithms to 2D strip packing problems. European Journal of Operational Research 128(1), 34-57.',
+ 'Hines, P., Holweg, M., Rich, N. (2004). Learning to evolve: a review of contemporary lean thinking. International Journal of Operations & Production Management 24(10), 994-1011. https://doi.org/10.1108/01443570410558049',
+ 'Hopper, E., Turton, B.C.H. (2001). A review of the application of meta-heuristic algorithms to 2D strip packing problems. Artificial Intelligence Review 16(4), 257-300. https://doi.org/10.1023/A:1012590107280',
  'International Aluminium Institute (2023). Aluminium carbon footprint FAQs and recycling emissions factsheet (primary aluminium 2022 global average 15.1 t CO2e/t; recycled aluminium, gate-to-gate, 0.52 t CO2e/t). https://international-aluminium.org',
- 'King, A.A., Lenox, M.J. (2001). Lean and green? An empirical examination of the relationship between lean production and environmental performance. Production and Operations Management 10(3), 244-256.',
+ 'King, A.A., Lenox, M.J. (2001). Lean and green? An empirical examination of the relationship between lean production and environmental performance. Production and Operations Management 10(3), 244-256. https://doi.org/10.1111/j.1937-5956.2001.tb00373.x',
  'Ohno, T. (1988). Toyota Production System: Beyond Large-Scale Production. Productivity Press, Portland.',
- 'Oliveira, J.F., Gomes, A.M., Ferreira, J.S. (2000). TOPOS - a new constructive algorithm for nesting problems. OR Spectrum 22(2), 263-284.',
+ 'Oliveira, J.F., Gomes, A.M., Ferreira, J.S. (2000). TOPOS - a new constructive algorithm for nesting problems. OR Spectrum 22(2), 263-284. https://doi.org/10.1007/s002910050105',
  'Rother, M., Shook, J. (2003). Learning to See: Value-Stream Mapping to Add Value and Eliminate Muda. Lean Enterprise Institute, Cambridge, MA.',
  'Wäscher, G., Haußner, H., Schumann, H. (2007). An improved typology of cutting and packing problems. European Journal of Operational Research 183(3), 1109-1130. https://doi.org/10.1016/j.ejor.2005.12.047',
  'Womack, J.P., Jones, D.T. (2003). Lean Thinking: Banish Waste and Create Wealth in Your Corporation, revised edition. Free Press, New York.']
 for rf in refs:
     p = doc.add_paragraph(rf); p.paragraph_format.left_indent = Cm(0.8); p.paragraph_format.first_line_indent = Cm(-0.8); p.paragraph_format.space_after = Pt(3)
     for r in p.runs: r.font.size = Pt(9.5)
-doc.save('manuscript/Manuscript_Lean_Aluminium_Nesting_generic.docx'); print('saved', fig_n[0], 'figures', tab_n[0], 'tables')
+doc.save('manuscript/Manuscript_Lean_Aluminium_Nesting.docx'); print('saved', fig_n[0], 'figures', tab_n[0], 'tables')
