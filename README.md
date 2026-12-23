@@ -24,8 +24,10 @@ Part geometry is taken from published cutting files, not drawn for this study: S
 pip install -r requirements.txt
 python src/extract_opendesk.py                                  # DXF -> parts
 python src/run_orders.py 0 & python src/run_orders.py 1; wait   # about 45 min, resumable
-python src/analysis_orders.py && python src/figs_orders.py && python src/build_v3.py
+python src/analysis_orders.py && python src/figs_pea.py && python src/build_pea.py
 ```
+`build_pea.py` fills the author template of Production Engineering Archives, which is not redistributed here: save it as `template/PEA_template.docx`.
+
 Solver results depend on processor speed because the budget is wall-clock time.
 
 Code: MIT. Part geometry: CC BY 4.0 (see above). Earlier versions of the study are in the git history.
